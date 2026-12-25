@@ -1,0 +1,24 @@
+# Example hotkey bindings (sxhkd syntax).
+# Inspired by phenax/shell-macros. Adjust the commands to your WM/terminal.
+
+# Switch workspaces: alt + 1..9
+alt + {1-9}
+    # replace with your WM's desktop-focus command, e.g.:
+    # bspc desktop -f '^{1-9}'
+
+# New terminal
+alt + Return
+    x-terminal-emulator
+
+# New browser
+alt + backslash
+    x-www-browser
+
+# Flameshot screenshot
+alt + f
+    flameshot gui
+
+# Quit focused window
+alt + q
+    # replace with your WM's close command, e.g.:
+    # bspc node -c
