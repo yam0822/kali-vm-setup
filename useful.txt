@@ -1,4 +1,4 @@
-# useful.txt — one-liners to keep on the box.
+# useful.txt, one-liners to keep on the box.
 # Add your own as you go.
 
 # Stabilize a shell (after catching a reverse shell)
