@@ -18,7 +18,6 @@ Usage: ./setup.sh [options]
   --all            run everything
   --tools          install apt packages, btop (snap), and zsteg (gem)
   --yam            install the yam cheatsheet tool
-  --pimpmykali     run pimpmykali (prompted; changes system settings)
   -h, --help       show this help
 USAGE
 }
@@ -48,38 +47,20 @@ install_yam() {
   ok "yam installed"
 }
 
-run_pimpmykali() {
-  info "pimpmykali fixes a newly imported Kali VM but changes system settings."
-  read -rp "Run pimpmykali now? [y/N] " ans
-  case "$ans" in
-    y|Y)
-      rm -rf pimpmykali/
-      git clone https://github.com/Dewalt-arch/pimpmykali && cd pimpmykali
-      warn "Launching the pimpmykali menu; choose 'N' for a new Kali VM."
-      sudo ./pimpmykali.sh
-      cd ..
-      ok "pimpmykali finished"
-      ;;
-    *) warn "Skipped pimpmykali" ;;
-  esac
-}
-
 main() {
-  local do_tools=0 do_yam=0 do_pmk=0
-  if [ $# -eq 0 ]; then do_tools=1; do_yam=1; do_pmk=1; fi
+  local do_tools=0 do_yam=0
+  if [ $# -eq 0 ]; then do_tools=1; do_yam=1; fi
   for arg in "$@"; do
     case "$arg" in
-      --all)        do_tools=1; do_yam=1; do_pmk=1 ;;
-      --tools)      do_tools=1 ;;
-      --yam)        do_yam=1 ;;
-      --pimpmykali) do_pmk=1 ;;
-      -h|--help)    usage; exit 0 ;;
+      --all)     do_tools=1; do_yam=1 ;;
+      --tools)   do_tools=1 ;;
+      --yam)     do_yam=1 ;;
+      -h|--help) usage; exit 0 ;;
       *) warn "Unknown option: $arg"; usage; exit 1 ;;
     esac
   done
   [ "$do_tools" = 1 ] && install_tools
   [ "$do_yam" = 1 ]   && install_yam
-  [ "$do_pmk" = 1 ]   && run_pimpmykali
   ok "Done. See docs/lightdm-wallpaper.md for the login-screen wallpaper setup."
 }
 
