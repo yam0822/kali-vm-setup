@@ -1,6 +1,6 @@
 # kali-vm-setup
 
-One-shot provisioning for a **fresh Kali Linux VM** — the tools, tweaks, and login-screen setup I want
+One-shot provisioning for a **fresh Kali Linux VM**: the tools, tweaks, and login-screen setup I want
 on every new machine, in a single script plus a few helpers.
 
 ## What it does
