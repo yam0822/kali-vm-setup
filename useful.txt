@@ -1,0 +1,18 @@
+# useful.txt — one-liners to keep on the box.
+# Add your own as you go.
+
+# Stabilize a shell (after catching a reverse shell)
+python3 -c 'import pty; pty.spawn("/bin/bash")'
+# then: Ctrl-Z, `stty raw -echo; fg`, Enter, `export TERM=xterm`
+
+# Quick HTTP server to transfer files
+python3 -m http.server 8000
+
+# Directory brute force
+gobuster dir -u http://TARGET -w /usr/share/seclists/Discovery/Web-Content/big.txt -b 404 -k -x php
+
+# Find SUID binaries (local privesc leads)
+find / -perm -4000 -type f 2>/dev/null
+
+# Spawn a listener
+nc -lvnp 4444
