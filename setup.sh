@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# kali-vm-setup — provision a fresh Kali Linux VM.
+# kali-vm-setup, provision a fresh Kali Linux VM.
 # Run as your normal user; it uses sudo where needed.
 set -uo pipefail
 
