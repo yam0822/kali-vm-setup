@@ -4,8 +4,6 @@ One-shot provisioning for a **fresh Kali Linux VM** — the tools, tweaks, and l
 on every new machine, in a single script plus a few helpers.
 
 ## What it does
-- Runs [**pimpmykali**](https://github.com/Dewalt-arch/pimpmykali) to fix the common issues on a newly
-  imported Kali VM (optional, prompted).
 - Installs a working toolset: `seclists`, `gobuster`, `exiftool`, `zsteg`, `stegseek`, `ksnip`,
   `flameshot`, and `btop`.
 - Installs the [`yam`](https://github.com/yam0822/yam) cheatsheet tool.
@@ -24,7 +22,6 @@ Run it as your normal user (it calls `sudo` where needed). Use flags to pick wha
 ./setup.sh --all          # everything (default if no flags)
 ./setup.sh --tools        # just the package/tool installs
 ./setup.sh --yam          # just the yam tool
-./setup.sh --pimpmykali   # just run pimpmykali
 ./setup.sh --help
 ```
 
@@ -40,5 +37,3 @@ Run it as your normal user (it calls `sudo` where needed). Use flags to pick wha
 ## Notes
 - Tested on Kali Rolling. Package names assume Kali/Debian repositories.
 - `btop` is installed via `snap`; the script installs `snapd` first.
-- Nothing here is destructive on its own, but `pimpmykali` changes system settings — it is prompted, not
-  automatic.
